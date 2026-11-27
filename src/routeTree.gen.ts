@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AcademyRouteImport } from './routes/academy'
+import { Route as BudgetRouteImport } from './routes/budget'
+import { Route as EmiCalculatorRouteImport } from './routes/emi-calculator'
+import { Route as QuizRouteImport } from './routes/quiz'
+import { Route as ScamsRouteImport } from './routes/scams'
+import { Route as SipCalculatorRouteImport } from './routes/sip-calculator'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AcademyRoute = AcademyRouteImport.update({
+  id: '/academy',
+  path: '/academy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BudgetRoute = BudgetRouteImport.update({
+  id: '/budget',
+  path: '/budget',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EmiCalculatorRoute = EmiCalculatorRouteImport.update({
+  id: '/emi-calculator',
+  path: '/emi-calculator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuizRoute = QuizRouteImport.update({
+  id: '/quiz',
+  path: '/quiz',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScamsRoute = ScamsRouteImport.update({
+  id: '/scams',
+  path: '/scams',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SipCalculatorRoute = SipCalculatorRouteImport.update({
+  id: '/sip-calculator',
+  path: '/sip-calculator',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/academy': typeof AcademyRoute
+  '/budget': typeof BudgetRoute
+  '/emi-calculator': typeof EmiCalculatorRoute
+  '/quiz': typeof QuizRoute
+  '/scams': typeof ScamsRoute
+  '/sip-calculator': typeof SipCalculatorRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/academy': typeof AcademyRoute
+  '/budget': typeof BudgetRoute
+  '/emi-calculator': typeof EmiCalculatorRoute
+  '/quiz': typeof QuizRoute
+  '/scams': typeof ScamsRoute
+  '/sip-calculator': typeof SipCalculatorRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/academy': typeof AcademyRoute
+  '/budget': typeof BudgetRoute
+  '/emi-calculator': typeof EmiCalculatorRoute
+  '/quiz': typeof QuizRoute
+  '/scams': typeof ScamsRoute
+  '/sip-calculator': typeof SipCalculatorRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/academy'
+    | '/budget'
+    | '/emi-calculator'
+    | '/quiz'
+    | '/scams'
+    | '/sip-calculator'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/academy'
+    | '/budget'
+    | '/emi-calculator'
+    | '/quiz'
+    | '/scams'
+    | '/sip-calculator'
+  id:
+    | '__root__'
+    | '/'
+    | '/academy'
+    | '/budget'
+    | '/emi-calculator'
+    | '/quiz'
+    | '/scams'
+    | '/sip-calculator'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AcademyRoute: typeof AcademyRoute
+  BudgetRoute: typeof BudgetRoute
+  EmiCalculatorRoute: typeof EmiCalculatorRoute
+  QuizRoute: typeof QuizRoute
+  ScamsRoute: typeof ScamsRoute
+  SipCalculatorRoute: typeof SipCalculatorRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +130,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/academy': {
+      id: '/academy'
+      path: '/academy'
+      fullPath: '/academy'
+      preLoaderRoute: typeof AcademyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/budget': {
+      id: '/budget'
+      path: '/budget'
+      fullPath: '/budget'
+      preLoaderRoute: typeof BudgetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/emi-calculator': {
+      id: '/emi-calculator'
+      path: '/emi-calculator'
+      fullPath: '/emi-calculator'
+      preLoaderRoute: typeof EmiCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quiz': {
+      id: '/quiz'
+      path: '/quiz'
+      fullPath: '/quiz'
+      preLoaderRoute: typeof QuizRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/scams': {
+      id: '/scams'
+      path: '/scams'
+      fullPath: '/scams'
+      preLoaderRoute: typeof ScamsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sip-calculator': {
+      id: '/sip-calculator'
+      path: '/sip-calculator'
+      fullPath: '/sip-calculator'
+      preLoaderRoute: typeof SipCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AcademyRoute: AcademyRoute,
+  BudgetRoute: BudgetRoute,
+  EmiCalculatorRoute: EmiCalculatorRoute,
+  QuizRoute: QuizRoute,
+  ScamsRoute: ScamsRoute,
+  SipCalculatorRoute: SipCalculatorRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

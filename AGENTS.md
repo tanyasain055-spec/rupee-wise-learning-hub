@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Sample content (lessons, scams, quiz) lives in src/data/content.ts; nav items in src/data/nav.ts — extend there, not in pages.
+- Money math lives in src/lib/finance.ts with tests in src/test/finance.test.ts; pages only render it.
+- Shared UI (Explain with Hinglish toggle, NumberField, Stat, PageHeader) is in src/components/Explain.tsx.
+- No payments or sensitive financial data collection; budget data stays in component state only.
