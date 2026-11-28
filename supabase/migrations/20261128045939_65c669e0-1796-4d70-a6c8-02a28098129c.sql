@@ -1,0 +1,18 @@
+CREATE OR REPLACE FUNCTION public.moneywise_updated_at() RETURNS trigger LANGUAGE plpgsql SET search_path = public AS $$ BEGIN NEW.updated_at = now(); RETURN NEW; END; $$;
+CREATE TABLE public.expenses (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid NOT NULL DEFAULT auth.uid(), amount numeric(12,2) NOT NULL CHECK(amount > 0), category text NOT NULL CHECK(category IN ('Need','Want','Saving')), description text NOT NULL CHECK(length(trim(description)) BETWEEN 1 AND 200), date date NOT NULL DEFAULT CURRENT_DATE, created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT,INSERT,UPDATE,DELETE ON public.expenses TO authenticated; GRANT ALL ON public.expenses TO service_role;
+ALTER TABLE public.expenses ENABLE ROW LEVEL SECURITY;
+CREATE POLICY expenses_owner ON public.expenses FOR ALL TO authenticated USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+CREATE INDEX expenses_user_date ON public.expenses(user_id,date DESC);
+CREATE TRIGGER expenses_updated BEFORE UPDATE ON public.expenses FOR EACH ROW EXECUTE FUNCTION public.moneywise_updated_at();
+CREATE TABLE public.lesson_completions (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid NOT NULL DEFAULT auth.uid(), lesson_id text NOT NULL, completed_at timestamptz NOT NULL DEFAULT now(), created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now(), UNIQUE(user_id,lesson_id));
+GRANT SELECT,INSERT,UPDATE,DELETE ON public.lesson_completions TO authenticated; GRANT ALL ON public.lesson_completions TO service_role;
+ALTER TABLE public.lesson_completions ENABLE ROW LEVEL SECURITY;
+CREATE POLICY lessons_owner ON public.lesson_completions FOR ALL TO authenticated USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+CREATE TRIGGER lessons_updated BEFORE UPDATE ON public.lesson_completions FOR EACH ROW EXECUTE FUNCTION public.moneywise_updated_at();
+CREATE TABLE public.quiz_scores (id uuid PRIMARY KEY, user_id uuid NOT NULL DEFAULT auth.uid(), answers jsonb NOT NULL, score integer NOT NULL CHECK(score >= 0), total integer NOT NULL CHECK(total > 0 AND score <= total), completed_at timestamptz NOT NULL DEFAULT now(), created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT,INSERT,UPDATE,DELETE ON public.quiz_scores TO authenticated; GRANT ALL ON public.quiz_scores TO service_role;
+ALTER TABLE public.quiz_scores ENABLE ROW LEVEL SECURITY;
+CREATE POLICY quiz_owner ON public.quiz_scores FOR ALL TO authenticated USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+CREATE INDEX quiz_user_date ON public.quiz_scores(user_id,completed_at DESC);
+CREATE TRIGGER quiz_updated BEFORE UPDATE ON public.quiz_scores FOR EACH ROW EXECUTE FUNCTION public.moneywise_updated_at();
