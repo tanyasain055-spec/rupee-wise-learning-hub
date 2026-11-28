@@ -10,21 +10,33 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AcademyRouteImport } from './routes/academy'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BudgetRouteImport } from './routes/budget'
 import { Route as EmiCalculatorRouteImport } from './routes/emi-calculator'
 import { Route as QuizRouteImport } from './routes/quiz'
 import { Route as ScamsRouteImport } from './routes/scams'
 import { Route as SipCalculatorRouteImport } from './routes/sip-calculator'
+import { Route as AuthenticatedExpensesRouteImport } from './routes/_authenticated/expenses'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AcademyRoute = AcademyRouteImport.update({
   id: '/academy',
   path: '/academy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BudgetRoute = BudgetRouteImport.update({
@@ -52,68 +64,89 @@ const SipCalculatorRoute = SipCalculatorRouteImport.update({
   path: '/sip-calculator',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedExpensesRoute = AuthenticatedExpensesRouteImport.update({
+  id: '/expenses',
+  path: '/expenses',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/academy': typeof AcademyRoute
+  '/auth': typeof AuthRoute
   '/budget': typeof BudgetRoute
   '/emi-calculator': typeof EmiCalculatorRoute
   '/quiz': typeof QuizRoute
   '/scams': typeof ScamsRoute
   '/sip-calculator': typeof SipCalculatorRoute
+  '/expenses': typeof AuthenticatedExpensesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/academy': typeof AcademyRoute
+  '/auth': typeof AuthRoute
   '/budget': typeof BudgetRoute
   '/emi-calculator': typeof EmiCalculatorRoute
   '/quiz': typeof QuizRoute
   '/scams': typeof ScamsRoute
   '/sip-calculator': typeof SipCalculatorRoute
+  '/expenses': typeof AuthenticatedExpensesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/academy': typeof AcademyRoute
+  '/auth': typeof AuthRoute
   '/budget': typeof BudgetRoute
   '/emi-calculator': typeof EmiCalculatorRoute
   '/quiz': typeof QuizRoute
   '/scams': typeof ScamsRoute
   '/sip-calculator': typeof SipCalculatorRoute
+  '/_authenticated/expenses': typeof AuthenticatedExpensesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/academy'
+    | '/auth'
     | '/budget'
     | '/emi-calculator'
     | '/quiz'
     | '/scams'
     | '/sip-calculator'
+    | '/expenses'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/academy'
+    | '/auth'
     | '/budget'
     | '/emi-calculator'
     | '/quiz'
     | '/scams'
     | '/sip-calculator'
+    | '/expenses'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/academy'
+    | '/auth'
     | '/budget'
     | '/emi-calculator'
     | '/quiz'
     | '/scams'
     | '/sip-calculator'
+    | '/_authenticated/expenses'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AcademyRoute: typeof AcademyRoute
+  AuthRoute: typeof AuthRoute
   BudgetRoute: typeof BudgetRoute
   EmiCalculatorRoute: typeof EmiCalculatorRoute
   QuizRoute: typeof QuizRoute
@@ -130,11 +163,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/academy': {
       id: '/academy'
       path: '/academy'
       fullPath: '/academy'
       preLoaderRoute: typeof AcademyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/budget': {
@@ -172,12 +219,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SipCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/expenses': {
+      id: '/_authenticated/expenses'
+      path: '/expenses'
+      fullPath: '/expenses'
+      preLoaderRoute: typeof AuthenticatedExpensesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedExpensesRoute: typeof AuthenticatedExpensesRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedExpensesRoute: AuthenticatedExpensesRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AcademyRoute: AcademyRoute,
+  AuthRoute: AuthRoute,
   BudgetRoute: BudgetRoute,
   EmiCalculatorRoute: EmiCalculatorRoute,
   QuizRoute: QuizRoute,

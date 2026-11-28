@@ -34,3 +34,6 @@ use the editor.
 - Money math lives in src/lib/finance.ts with tests in src/test/finance.test.ts; pages only render it.
 - Shared UI (Explain with Hinglish toggle, NumberField, Stat, PageHeader) is in src/components/Explain.tsx.
 - No payments or sensitive financial data collection; budget data stays in component state only.
+- Private expenses are separate from the temporary Budget Planner so the existing planner remains unchanged.
+- Personal records use authenticated TanStack server functions and owner-only RLS; derive ownership from middleware, never caller input.
+- AccountProvider owns the single root auth listener; attachBearer supplies server-function tokens, and protected pages live under the client-gated _authenticated layout.
