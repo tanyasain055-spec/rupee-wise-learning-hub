@@ -46,7 +46,7 @@ function Academy() {
           {lessons.map((l) => (
             <Button variant="ghost"
               key={l.id} onClick={() => setActiveId(l.id)}
-              className={`flex w-full items-center justify-between gap-3 rounded-xl border p-4 text-left transition ${l.id === activeId ? "border-primary bg-secondary" : "border-border hover:bg-muted"}`}
+              className={`flex h-auto min-h-16 w-full items-center justify-between gap-3 rounded-xl border p-4 text-left transition ${l.id === activeId ? "border-primary bg-secondary" : "border-border hover:bg-muted"}`}
             >
               <span className="min-w-0">
                 <span className="block truncate font-medium">{l.title}</span>

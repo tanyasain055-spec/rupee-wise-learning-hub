@@ -37,3 +37,4 @@ use the editor.
 - Private expenses are separate from the temporary Budget Planner so the existing planner remains unchanged.
 - Personal records use authenticated TanStack server functions and owner-only RLS; derive ownership from middleware, never caller input.
 - AccountProvider owns the single root auth listener; attachBearer supplies server-function tokens, and protected pages live under the client-gated _authenticated layout.
+- Account identity changes remount page state and sign-out clears query caches so drafts and mutation results never survive into another account.

@@ -1,7 +1,7 @@
-# MoneyWise integration
-- [x] Inspect existing database and app
-- [x] Create owner-only expenses, lesson completion, and quiz score storage
-- [ ] Create display-name profiles with automatic signup creation
-- [ ] Add email accounts, login status, logout, and protected expenses page
-- [ ] Connect expense editing, Academy progress, and quiz history
-- [ ] Verify security and user flows; report configuration requirements
+# MoneyWise validation
+- [x] Inspect existing implementation, tables, policies, and baseline tests
+- [ ] Reproduce and fix account, expense, lesson, and quiz issues without redesign
+- [ ] Validate authentication and persistence through available tests and browser checks
+- [ ] Verify profile trigger, grants, and owner-only RLS
+- [ ] Check preview errors and calculator regressions
+- [ ] Report validated results, blocked checks, and manual Supabase setup

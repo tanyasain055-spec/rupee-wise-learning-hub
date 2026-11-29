@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { Fragment, createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { useRouter } from '@tanstack/react-router';
 import { useQueryClient } from '@tanstack/react-query';
 import type { User } from '@supabase/supabase-js';
@@ -17,6 +17,10 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       if (!['SIGNED_IN', 'SIGNED_OUT', 'USER_UPDATED'].includes(event)) return;
       revision++;
+      if (event === 'SIGNED_OUT') {
+        void queries.cancelQueries();
+        queries.clear();
+      }
       setUser(session?.user ?? null); setLoading(false);
       void router.invalidate();
       if (event !== 'SIGNED_OUT') void queries.invalidateQueries();
@@ -27,5 +31,5 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     }).catch(() => { if (active) setLoading(false); });
     return () => { active = false; subscription.unsubscribe(); };
   }, [router, queries]);
-  return <AccountContext.Provider value={{ user, loading }}>{children}</AccountContext.Provider>;
+  return <AccountContext.Provider value={{ user, loading }}><Fragment key={user?.id ?? 'signed-out'}>{children}</Fragment></AccountContext.Provider>;
 }
