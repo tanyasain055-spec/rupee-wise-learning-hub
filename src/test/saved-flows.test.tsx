@@ -56,7 +56,7 @@ describe('Saved page flows (mocked storage, not live Supabase)', () => {
     const view = mount(QuizRoute.options.component);
     for (const [i, q] of quiz.entries()) {
       const answer = q.options[q.answer]; if (!answer) throw new Error('Missing answer');
-      fireEvent.click(screen.getByRole('button', { name: answer, exact: true })); fireEvent.click(screen.getByRole('button', { name: i === quiz.length - 1 ? 'See result' : 'Next', exact: true }));
+      fireEvent.click(screen.getByRole('button', { name: answer })); fireEvent.click(screen.getByRole('button', { name: i === quiz.length - 1 ? 'See result' : 'Next' }));
     }
     await screen.findByText('Score saved'); expect(mocks.score).toHaveBeenCalledOnce(); expect(scores[0]?.score).toBe(7);
     view.unmount(); mount(QuizRoute.options.component); await screen.findByText('7/7'); expect(mocks.score).toHaveBeenCalledOnce();

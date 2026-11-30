@@ -17,19 +17,19 @@ function auth() { const Auth = Route.options.component; if (!Auth) throw new Err
 function fillLogin() { fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'student@example.com' } }); fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'test-password' } }); }
 describe('Email account controls (mocked service)', () => {
   it('waits for email confirmation instead of treating signup as logged in', async () => {
-    auth(); fireEvent.click(screen.getByRole('button', { name: 'Sign up', exact: true })); fillLogin(); fireEvent.change(screen.getByLabelText('Display name'), { target: { value: 'Student' } });
+    auth(); fireEvent.click(screen.getByRole('button', { name: 'Sign up' })); fillLogin(); fireEvent.change(screen.getByLabelText('Display name'), { target: { value: 'Student' } });
     fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
     await screen.findByText('Check your email to confirm your account, then sign in.');
     expect(mocks.signUp).toHaveBeenCalledWith({ email: 'student@example.com', password: 'test-password', options: { emailRedirectTo: window.location.origin, data: { display_name: 'Student' } } });
     expect(mocks.navigate).not.toHaveBeenCalled();
   });
   it('navigates to expenses after successful password login', async () => {
-    auth(); fillLogin(); fireEvent.click(screen.getByRole('button', { name: 'Log in', exact: true }));
+    auth(); fillLogin(); fireEvent.submit(screen.getByLabelText('Password').closest('form') as HTMLFormElement);
     await waitFor(() => expect(mocks.navigate).toHaveBeenCalledWith({ to: '/expenses' }));
     expect(mocks.signIn).toHaveBeenCalledWith({ email: 'student@example.com', password: 'test-password' });
   });
   it('shows login errors without navigating', async () => {
-    mocks.signIn.mockResolvedValue({ data: {}, error: { message: 'Invalid login credentials' } }); auth(); fillLogin(); fireEvent.click(screen.getByRole('button', { name: 'Log in', exact: true }));
+    mocks.signIn.mockResolvedValue({ data: {}, error: { message: 'Invalid login credentials' } }); auth(); fillLogin(); fireEvent.submit(screen.getByLabelText('Password').closest('form') as HTMLFormElement);
     expect(await screen.findByRole('alert')).toHaveTextContent('Invalid login credentials'); expect(mocks.navigate).not.toHaveBeenCalled();
   });
   it('cancels queries, clears private cache, signs out, then replaces history', async () => {
