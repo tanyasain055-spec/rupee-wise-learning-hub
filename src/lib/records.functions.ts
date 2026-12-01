@@ -40,7 +40,8 @@ export const getScores = createServerFn({ method: 'POST' }).middleware([requireS
   return result.data;
 });
 export const saveScore = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).inputValidator(quizSchema).handler(async ({ data, context }) => {
-  const result = await context.supabase.from('quiz_scores').upsert({ id: data.id, user_id: context.userId, answers: data.answers, score: scoreAnswers(data.answers), total: data.answers.length }, { onConflict: 'id', ignoreDuplicates: true });
+  const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
+  const result = await supabaseAdmin.from('quiz_scores').upsert({ id: data.id, user_id: context.userId, answers: data.answers, score: scoreAnswers(data.answers), total: data.answers.length }, { onConflict: 'id', ignoreDuplicates: true });
   if (result.error) throw new Error('Could not save your score. Please try again.');
   return { ok: true };
 });
