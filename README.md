@@ -1,26 +1,60 @@
 # Rupee Wise Learning Hub
 
-Build a modern, professional financial literacy web application called MoneyWise, designed specifically for Indian college students and young adults. The purpose is to help young people understand personal finance through simple explanations and interactive tools. Design requirements: clean, modern fintech design; white background with dark green accents; responsive mobile and desktop layout; easy navigation; Indian Rupees (₹); simple English with optional Hinglish explanations. Create these pages: Home dashboard, Finance Academy, EMI Calculator, SIP Calculator, Monthly Budget Planner, Financial Scam Awareness, Knowledge Quiz. For now, build the frontend with functional calculators, interactive navigation and sample data. Do not add payment systems or collect sensitive financial information. Keep the code organised and make the application easy to extend later.
+**An Interactive Financial Literacy Platform for Indian Students**
 
-This project was built with [Lovable](https://lovable.dev).
+Rupee Wise Learning Hub is a web-based financial education platform designed to help Indian students and young adults understand money management, saving, investing, budgeting, and financial safety through simple explanations and interactive tools.
 
-**Live app**: https://rupee-wise-learning-hub.lovable.app
+## 🚀 Live Demo
 
-## Build with Lovable
+[Visit Rupee Wise Learning Hub](<https://rupee-wise-learning-hub.lovable.app>)
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/6d4565f7-dc61-5367-bba8-56fca99d8c36).
+## ✨ Key Features
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+- **Finance Academy:** Learn essential financial concepts through structured lessons.
+- **Budget Planner:** Plan monthly income and expenses.
+- **EMI Calculator:** Calculate loan EMIs and repayment amounts.
+- **SIP Calculator:** Understand potential returns from systematic investments.
+- **Scam Awareness:** Learn to identify common financial scams and stay safe.
+- **Knowledge Quiz:** Test financial knowledge through interactive quizzes.
+- **Expense Tracking:** Record and manage personal expenses.
+- **User Authentication:** Secure signup and login functionality.
+- **Progress Tracking:** Save lesson completions and quiz history.
 
-## Development
+## 🛠️ Technologies Used
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+- React
+- TypeScript
+- Tailwind CSS
+- Supabase
+- Lovable
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+## 🎯 Project Objective
+
+The objective is to make financial literacy accessible to students by combining financial education with practical tools in one easy-to-use platform.
+
+## 📱 Platform Design
+
+- Responsive user interface
+- Clean fintech-inspired design
+- Simple navigation
+- Indian Rupee (₹) support
+- English explanations with Hinglish-friendly learning
+
+## 🔒 Security
+
+- User authentication
+- Private user data access
+- Database access controls
+- Row Level Security (RLS)
+
+## 👩‍💻 Development
+
+Built as an independent portfolio project using AI-assisted development with Lovable.
+
+---
+
+**Project:** Rupee Wise Learning Hub  
+**Category:** FinTech / Financial Education  
+**Status:** Live
+
+
